@@ -3343,3 +3343,117 @@ Check the current folder before creating another repository.
 ---
 
 # END OF DAY 2
+# Revision — 26 December 2026
+
+## Type conversion
+
+- int("45.75") raises ValueError because
+  the string contains a decimal point.
+- int(float("45.75")) returns 45.
+- input() always returns a string.
+
+## Arithmetic operators
+
+- / returns the division result.
+- // returns the floored quotient.
+- % returns the remainder.
+
+Example:
+47 // 6 = 7
+47 % 6 = 5
+
+## Comparison operators
+
+At least  = >=
+At most   = <=
+More than = >
+Less than = <
+
+== compares values.
+= assigns values.
+
+## Logical operators
+
+and : Both conditions must be True.
+or  : At least one must be True.
+not : Reverses the Boolean result.
+
+Logical precedence:
+1. not
+2. and
+3. or
+
+Evaluate parentheses first.
+
+not (True and False)
+= not False
+= True
+
+## Conditional statements
+
+if total_spending >= 2000:
+    customer_category = "platinum"
+elif total_spending >= 1000:
+    customer_category = "gold"
+else:
+    customer_category = "other"
+
+Things to remember:
+
+- Always use a colon.
+- Indent the code inside each condition.
+- Check higher spending thresholds first
+  when using >=.
+- Use business eligibility thresholds,
+  not the customer's actual spending.
+- Only the first matching branch executes.
+- else does not require a condition.
+
+## Dynamic inputs
+
+customer_name = input("Enter customer name: ")
+total_spending = float(input("Enter spending: "))
+total_orders = int(input("Enter orders: "))
+membership_status = input("Member? ").strip().lower()
+
+## Business calculations
+
+average_order_value = total_spending / total_orders
+
+discount_amount = total_spending * discount_percentage / 100
+
+final_payable_amount = total_spending - discount_amount
+
+- Check for zero orders before dividing.
+- Use variables instead of hardcoded values.
+
+## Output formatting
+
+print(f"Total spending: £{total_spending:.2f}")
+print(f"Discount percentage: {discount_percentage}%")
+
+- .2f displays two decimal places.
+- Use lowercase snake_case variable names.
+
+## Running Python
+
+Save using Ctrl + S.
+
+python scratch.py
+
+There must be a space between python
+and the filename.
+
+## Personal learning reminder
+
+Understanding a concept and writing code
+independently are different skills.
+
+Break every business problem into inputs,
+conditions, calculations, outputs and testing.
+
+Practice coding without copying previous
+solutions.
+
+Test different conditions and boundary values
+before considering a program complete.
