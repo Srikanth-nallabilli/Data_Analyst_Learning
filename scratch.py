@@ -1,44 +1,29 @@
-# Customer Purchase Analysis
-customer_name = input("enter customer name:")
-total_spending = float(input("enter total spending :"))
-total_orders = int(input("enter total orders:"))
-membership_status = input("are you a member ? (yes/no):").strip().lower()
+delivery_days = [2, 5, 3, 7, 1, 4, 6, 3, 2, 8]
 
-# customer classification
-if total_spending>= 2000:
-    customer_category = "platinum"
-elif total_spending>= 1000:
-    customer_category = "gold"
-elif total_spending>= 500:
-    customer_category = "silver"
-else:
-    customer_category = "bronze"
+total_orders = 0
+total_delivery_days = 0 
+faster_delivery = 0
+delayed_delivery = 0
+standard_delivery = 0
 
-# discount rules 
-if membership_status == "yes" and total_spending>=1000:
-    discount_percentage = 15
-elif membership_status == "yes" and total_spending< 1000:
-    discount_percentage = 5
-elif membership_status == "no" and total_spending>=1500:
-    discount_percentage = 10
-else:
-    discount_percentage = 0
+for days in delivery_days:
+    total_delivery_days += days
+    total_orders += 1
 
+    if days <= 2:
+        faster_delivery += 1
+    elif days <=5:
+        standard_delivery += 1
+    else:
+        delayed_delivery += 1
 
+average_delivery_time = total_delivery_days / total_orders
 
+print("\nDelivery Performance Report")
+print(f"Total orders:{total_orders}")
+print(f"Total Delivery Days:{total_delivery_days}")
+print(f"Average Delivery Time:{average_delivery_time:2f}days")
+print(f"Fast Deliveries:{faster_delivery}")
+print(f"Standard Delivery:{standard_delivery}")
+print(f"Delayed Delivery:{delayed_delivery}")
 
-#calculations
-average_order_value = total_spending / total_orders
-discount_amount = (total_spending* discount_percentage)/ 100
-final_payable_amount = total_spending- discount_amount
-
-print ("\nCUSTOMER PURCHASE REPORT")
-print(f"customer name: {customer_name}")
-print(f"Total spending: {total_spending:.2f}")
-print(f"Total orders: {total_orders}")
-print(f"Average order value:{average_order_value}")
-print(f"membership status:{ membership_status}")
-print(f"Customer category:{customer_category}")
-print(f"Discount percentage:{discount_percentage}%")
-print(f"Discount Amount:{discount_amount}")
-print(f"final payable amount:{final_payable_amount}")
